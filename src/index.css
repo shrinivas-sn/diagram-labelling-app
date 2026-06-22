@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import "tailwindcss";
+
+
+:root {
+  font-family: 'Noto Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+  font-family: 'Noto Sans', system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Disable double-tap zoom for touch smartboards */
+button, 
+.draggable-card,
+.label-box {
+  touch-action: manipulation;
+}
+
+/* Custom smooth transitions */
+.transition-all-300 {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Grid background for the editor */
+.editor-grid-bg {
+  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+}
+
+/* Shake animation supporting variable transform fallback */
+@keyframes shake {
+  0%, 100% { transform: var(--box-transform, translate(-50%, -50%)) translateX(0); }
+  25% { transform: var(--box-transform, translate(-50%, -50%)) translateX(-6px); }
+  75% { transform: var(--box-transform, translate(-50%, -50%)) translateX(6px); }
+}
+
+.animate-shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Satisfying spring fit-success animation */
+@keyframes fit-success {
+  0% { transform: var(--box-transform, translate(-50%, -50%)) scale(0.85); }
+  50% { transform: var(--box-transform, translate(-50%, -50%)) scale(1.12); }
+  75% { transform: var(--box-transform, translate(-50%, -50%)) scale(0.97); }
+  100% { transform: var(--box-transform, translate(-50%, -50%)) scale(1); }
+}
+
+.animate-fit-success {
+  animation: fit-success 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Squished, wiggling unfit-reject animation */
+@keyframes fit-reject {
+  0% { transform: var(--box-transform, translate(-50%, -50%)) scale(1); }
+  15% { transform: var(--box-transform, translate(-50%, -50%)) scale(0.9, 0.95) rotate(-3deg); }
+  30% { transform: var(--box-transform, translate(-50%, -50%)) scale(0.9, 0.95) rotate(3deg); }
+  45% { transform: var(--box-transform, translate(-50%, -50%)) scale(0.9, 0.95) rotate(-3deg); }
+  60% { transform: var(--box-transform, translate(-50%, -50%)) scale(0.9, 0.95) rotate(3deg); }
+  75% { transform: var(--box-transform, translate(-50%, -50%)) scale(0.95, 0.98) rotate(-1deg); }
+  90% { transform: var(--box-transform, translate(-50%, -50%)) scale(0.98, 1) rotate(1deg); }
+  100% { transform: var(--box-transform, translate(-50%, -50%)) scale(1) rotate(0deg); }
+}
+
+.animate-fit-reject {
+  animation: fit-reject 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+
